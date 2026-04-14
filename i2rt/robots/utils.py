@@ -22,6 +22,7 @@ ARM_BIG_YAM_XML_PATH = os.path.join(I2RT_ROOT, "robot_models/arm/big_yam/big_yam
 
 # Gripper XML paths
 GRIPPER_CRANK_4310_PATH = os.path.join(I2RT_ROOT, "robot_models/gripper/crank_4310/crank_4310.xml")
+GRIPPER_FLEXIBLE_4310_PATH = os.path.join(I2RT_ROOT, "robot_models/gripper/flexible_4310/flexible_4310.xml")
 GRIPPER_LINEAR_3507_PATH = os.path.join(I2RT_ROOT, "robot_models/gripper/linear_3507/linear_3507.xml")
 GRIPPER_LINEAR_4310_PATH = os.path.join(I2RT_ROOT, "robot_models/gripper/linear_4310/linear_4310.xml")
 GRIPPER_TEACHING_HANDLE_PATH = os.path.join(
@@ -196,6 +197,7 @@ class ArmType(enum.Enum):
 
 class GripperType(enum.Enum):
     CRANK_4310 = "crank_4310"  # a 4310 motor with a crank
+    FLEXIBLE_4310 = "flexible_4310"  # a 4310 motor with flexible soft tips
     LINEAR_3507 = "linear_3507"  # a 3507 motor with a linear actuator
     LINEAR_4310 = "linear_4310"  # a 4310 motor with a linear actuator
 
@@ -222,11 +224,16 @@ class GripperType(enum.Enum):
         return None
 
     def get_gripper_needs_calibration(self) -> bool:
-        return self in (GripperType.LINEAR_3507, GripperType.LINEAR_4310)
+        return self in (
+            GripperType.FLEXIBLE_4310,
+            GripperType.LINEAR_3507,
+            GripperType.LINEAR_4310,
+        )
 
     def get_xml_path(self) -> str:
         _xml_map = {
             GripperType.CRANK_4310: GRIPPER_CRANK_4310_PATH,
+            GripperType.FLEXIBLE_4310: GRIPPER_FLEXIBLE_4310_PATH,
             GripperType.LINEAR_3507: GRIPPER_LINEAR_3507_PATH,
             GripperType.LINEAR_4310: GRIPPER_LINEAR_4310_PATH,
             GripperType.YAM_TEACHING_HANDLE: GRIPPER_TEACHING_HANDLE_PATH,
@@ -237,7 +244,11 @@ class GripperType(enum.Enum):
         return _xml_map[self]
 
     def get_motor_kp_kd(self) -> tuple[float, float]:
-        if self in (GripperType.CRANK_4310, GripperType.LINEAR_4310):
+        if self in (
+            GripperType.CRANK_4310,
+            GripperType.FLEXIBLE_4310,
+            GripperType.LINEAR_4310,
+        ):
             return 20, 0.5
         elif self == GripperType.LINEAR_3507:
             return 10, 0.3
@@ -247,7 +258,11 @@ class GripperType(enum.Enum):
             raise ValueError(f"Unknown gripper type: {self}")
 
     def get_motor_type(self) -> str:
-        if self in (GripperType.CRANK_4310, GripperType.LINEAR_4310):
+        if self in (
+            GripperType.CRANK_4310,
+            GripperType.FLEXIBLE_4310,
+            GripperType.LINEAR_4310,
+        ):
             return "DM4310"
         elif self == GripperType.LINEAR_3507:
             return "DM3507"
@@ -255,6 +270,11 @@ class GripperType(enum.Enum):
             return ""
         else:
             raise ValueError(f"Unknown gripper type: {self}")
+
+    def get_motor_direction(self) -> int:
+        if self == GripperType.FLEXIBLE_4310:
+            return -1
+        return 1
 
     def get_gripper_limiter_params(self) -> tuple[float, float, float, callable]:
         """
@@ -287,7 +307,7 @@ class GripperType(enum.Enum):
                     gripper_stroke=0.096,
                 ),
             )
-        elif self == GripperType.LINEAR_4310:
+        elif self in (GripperType.FLEXIBLE_4310, GripperType.LINEAR_4310):
             return (
                 0.5,
                 0.3,

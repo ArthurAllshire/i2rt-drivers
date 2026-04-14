@@ -22,6 +22,7 @@ YAM_ARMS = [
 
 # Grippers that work with the YAM family
 YAM_GRIPPERS = [
+    GripperType.FLEXIBLE_4310,
     GripperType.LINEAR_4310,
     GripperType.LINEAR_3507,
     GripperType.CRANK_4310,
@@ -75,6 +76,7 @@ def test_sim_robot_loads(arm_type: ArmType, gripper_type: GripperType) -> None:
 @pytest.mark.parametrize(
     "gripper_type,expected_dofs,has_gripper_obs",
     [
+        (GripperType.FLEXIBLE_4310, 7, True),
         (GripperType.LINEAR_4310, 7, True),
         (GripperType.LINEAR_3507, 7, True),
         (GripperType.CRANK_4310, 7, True),

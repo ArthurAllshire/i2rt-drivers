@@ -14,6 +14,7 @@ from i2rt.utils.mujoco_control_interface import MujocoControlInterface
 
 GRIPPER_COMBOS = [
     (GripperType.CRANK_4310, "grasp_site"),
+    (GripperType.FLEXIBLE_4310, "grasp_site"),
     (GripperType.LINEAR_4310, "grasp_site"),
     (GripperType.LINEAR_3507, "grasp_site"),
     (GripperType.NO_GRIPPER, "grasp_site"),

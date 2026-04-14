@@ -145,7 +145,7 @@ def get_yam_robot(
         logging.info(f"adding gripper motor type={motor_type}, kp={gripper_kp}, kd={gripper_kd}")
         motor_list.append([0x07, motor_type])
         motor_offsets.append(0.0)
-        directions.append(1)
+        directions.append(gripper_type.get_motor_direction())
         kp = np.append(kp, gripper_kp)
         kd = np.append(kd, gripper_kd)
 
