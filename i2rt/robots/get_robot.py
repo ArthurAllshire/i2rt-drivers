@@ -66,7 +66,10 @@ _YAM_HW = _ArmHWConfig(
     directions=(1, 1, 1, 1, 1, 1),
     kp=np.array([80.0, 80.0, 80.0, 40.0, 10.0, 10.0]),
     kd=np.array([5.0, 5.0, 5.0, 1.5, 1.5, 1.5]),
-    gravity_comp_factor=1.3,
+    # NOTE -- this is changed from the default 
+    # gravity_comp_factor=1.3,
+    gravity_comp_factor=1.0,
+    # gravity_comp_factor=1.1,
 )
 
 # big_yam: heavier arm - joints 1-2 use DM6248, joints 3-4 use DM4340, joints 5-6 use DM4310.
